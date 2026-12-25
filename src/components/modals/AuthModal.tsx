@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/store";
 import { closeAuthModal, setAuthModalType } from "@/store/authModalSlice";
@@ -23,14 +23,35 @@ export default function AuthModal() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  if (!isOpen) return null;
+  const firstFieldRef = useRef<HTMLInputElement>(null);
+  const lastActiveRef = useRef<HTMLElement | null>(null);
 
-  const handleClose = () => {
+  const handleClose = useCallback(() => {
     dispatch(closeAuthModal());
     setEmail("");
     setPassword("");
     setError("");
-  };
+    lastActiveRef.current?.focus();
+  }, [dispatch]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    lastActiveRef.current = document.activeElement as HTMLElement | null;
+    firstFieldRef.current?.focus();
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        handleClose();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [isOpen, handleClose]);
+
+  if (!isOpen) return null;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -76,9 +97,15 @@ export default function AuthModal() {
 
   return (
     <div className="modal__overlay" onClick={handleClose}>
-      <div className="modal" onClick={(e) => e.stopPropagation()}>
-        <span className="modal__close" onClick={handleClose}>✕</span>
-        <h2 className="modal__title">
+      <div
+        className="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="auth-modal-title"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button type="button" className="modal__close" aria-label="Close" onClick={handleClose}>✕</button>
+        <h2 id="auth-modal-title" className="modal__title">
           {type === "register" ? "Create your account" : "Log in to Summarist"}
         </h2>
 
@@ -95,6 +122,7 @@ export default function AuthModal() {
         <form onSubmit={handleSubmit}>
           {error && <p className="modal__error">{error}</p>}
           <input
+            ref={firstFieldRef}
             className="modal__input"
             type="email"
             placeholder="Email address"
@@ -119,12 +147,12 @@ export default function AuthModal() {
           {type === "register" ? (
             <>
               Already have an account?{" "}
-              <span onClick={() => dispatch(setAuthModalType("login"))}>Login</span>
+              <button type="button" onClick={() => dispatch(setAuthModalType("login"))}>Login</button>
             </>
           ) : (
             <>
               Don&apos;t have an account?{" "}
-              <span onClick={() => dispatch(setAuthModalType("register"))}>Sign Up</span>
+              <button type="button" onClick={() => dispatch(setAuthModalType("register"))}>Sign Up</button>
             </>
           )}
         </div>

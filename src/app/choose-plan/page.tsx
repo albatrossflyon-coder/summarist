@@ -79,8 +79,10 @@ export default function ChoosePlanPage() {
 
           <div className="choose-plan__plans">
             {PLANS.map((plan) => (
-              <div
+              <button
                 key={plan.id}
+                type="button"
+                aria-pressed={selected === plan.id}
                 className={`choose-plan__plan${selected === plan.id ? " choose-plan__plan--selected" : ""}${plan.highlight ? " choose-plan__plan--highlight" : ""}`}
                 onClick={() => setSelected(plan.id)}
               >
@@ -95,7 +97,7 @@ export default function ChoosePlanPage() {
                   <div className="choose-plan__plan--price">{plan.price}</div>
                   <div className="choose-plan__plan--desc">{plan.description}</div>
                 </div>
-              </div>
+              </button>
             ))}
           </div>
 
