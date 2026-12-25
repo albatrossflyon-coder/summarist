@@ -80,7 +80,7 @@ export default function BookPage() {
             <div className="book-detail__stats">
               <div className="book-detail__stat">
                 <BsStarFill />
-                <span>{book.averageRating?.toFixed(1)} ({book.totalRating} ratings)</span>
+                <span>{!book.totalRating ? "No ratings yet" : book.averageRating?.toFixed(1) + " (" + book.totalRating + " ratings)"}</span>
               </div>
               <div className="book-detail__stat">
                 <AiOutlineClockCircle />
