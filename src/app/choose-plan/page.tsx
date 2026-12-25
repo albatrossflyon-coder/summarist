@@ -35,6 +35,7 @@ const FEATURES = [
 export default function ChoosePlanPage() {
   const [selected, setSelected] = useState("premium-plus");
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
   const router = useRouter();
 
   async function handleCheckout() {
@@ -42,15 +43,26 @@ export default function ChoosePlanPage() {
     if (!plan) return;
 
     setLoading(true);
+    setError("");
     try {
+      if (!plan.priceId) {
+        setError("This plan is not available right now.");
+        return;
+      }
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ priceId: plan.priceId }),
       });
-      const { url } = await res.json();
-      if (url) router.push(url);
+      const { url } = await res.json().catch(() => ({}));
+      if (!res.ok || !url) {
+        setError("Could not start checkout. Please try again.");
+        return;
+      }
+      router.push(url);
     } catch {
+      setError("Could not start checkout. Please try again.");
+    } finally {
       setLoading(false);
     }
   }
@@ -108,6 +120,10 @@ export default function ChoosePlanPage() {
           >
             {loading ? "Redirecting..." : "Start your free 7-day trial"}
           </button>
+
+          {error && (
+            <div className="choose-plan__error" role="alert">{error}</div>
+          )}
 
           <div className="choose-plan__note">
             Cancel anytime. No commitment required.
