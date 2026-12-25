@@ -28,10 +28,16 @@ export default function BookPage() {
       router.push("/");
       return;
     }
-    getBookById(id).then((data) => {
-      setBook(data);
-      setLoading(false);
-    });
+    getBookById(id)
+      .then((data) => {
+        setBook(data);
+      })
+      .catch(() => {
+        setBook(null);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
     getDoc(doc(db, "users", user.uid, "savedBooks", id)).then((snap) => {
       setSaved(snap.exists());
     });
@@ -63,7 +69,21 @@ export default function BookPage() {
     );
   }
 
-  if (!book) return null;
+  if (!book) {
+    return (
+      <div className="wrapper">
+        <Sidebar />
+        <div className="book-detail__wrapper">
+          <div className="book-detail__not-found">
+            <div className="book-detail__title">Book not found</div>
+            <Link href="/for-you" className="btn book-detail__btn">
+              Browse books
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="wrapper">
