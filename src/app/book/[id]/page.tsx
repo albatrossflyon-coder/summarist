@@ -5,6 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import Sidebar from "@/components/layout/Sidebar";
 import { getBookById } from "@/lib/api";
+import { formatBookRating } from "@/lib/bookRating";
 import { Book } from "@/types";
 import { useSelector } from "react-redux";
 import { RootState } from "@/store";
@@ -100,7 +101,7 @@ export default function BookPage() {
             <div className="book-detail__stats">
               <div className="book-detail__stat">
                 <BsStarFill />
-                <span>{!book.totalRating ? "No ratings yet" : book.averageRating?.toFixed(1) + " (" + book.totalRating + " ratings)"}</span>
+                <span>{formatBookRating(book)}</span>
               </div>
               <div className="book-detail__stat">
                 <AiOutlineClockCircle />
