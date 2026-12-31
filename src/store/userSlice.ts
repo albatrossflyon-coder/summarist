@@ -5,6 +5,7 @@ interface UserState {
   email: string | null;
   isSubscribed: boolean;
   plan: "basic" | "premium" | "premium-plus";
+  ready: boolean;
 }
 
 const initialState: UserState = {
@@ -12,6 +13,7 @@ const initialState: UserState = {
   email: null,
   isSubscribed: false,
   plan: "basic",
+  ready: false,
 };
 
 const userSlice = createSlice({
@@ -21,6 +23,7 @@ const userSlice = createSlice({
     setUser: (state, action) => {
       state.uid = action.payload.uid;
       state.email = action.payload.email;
+      state.ready = true;
     },
     setSubscription: (state, action) => {
       state.isSubscribed = action.payload.isSubscribed;
@@ -29,6 +32,7 @@ const userSlice = createSlice({
     clearUser: (state) => {
       state.uid = null;
       state.email = null;
+      state.ready = true;  // ready stays true after clearUser
       state.isSubscribed = false;
       state.plan = "basic";
     },
