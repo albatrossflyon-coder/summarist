@@ -10,6 +10,7 @@ import { useSelector } from "react-redux";
 import { RootState } from "@/store";
 import { AiOutlineArrowLeft, AiFillPlayCircle, AiFillPauseCircle } from "react-icons/ai";
 import { BiSkipPrevious, BiSkipNext } from "react-icons/bi";
+import { isBookLocked } from "@/lib/locked";
 
 function PlayerContent() {
   const { id } = useParams<{ id: string }>();
@@ -81,6 +82,8 @@ function PlayerContent() {
 
   if (!book) return null;
 
+  const locked = isBookLocked(book, user);
+
   return (
     <div className="wrapper">
       <Sidebar />
@@ -101,7 +104,19 @@ function PlayerContent() {
             </div>
           </div>
 
-          {type === "read" ? (
+          {locked ? (
+            <div className="book-detail__locked">
+              <AiFillPlayCircle className="book-detail__locked--icon" />
+              <div>
+                <div className="book-detail__locked--title">
+                  This title is available for Premium users only
+                </div>
+                <Link href="/choose-plan" className="book-detail__locked--link">
+                  Upgrade to Premium
+                </Link>
+              </div>
+            </div>
+          ) : type === "read" ? (
             <div className="player__summary">{book.summary}</div>
           ) : (
             <>

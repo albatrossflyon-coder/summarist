@@ -15,6 +15,7 @@ import { BsStarFill, BsBookmark, BsBookmarkFill } from "react-icons/bs";
 import { AiOutlineClockCircle, AiOutlineRead, AiFillPlayCircle } from "react-icons/ai";
 import { BiMicrophone } from "react-icons/bi";
 import { RiLightbulbFlashLine } from "react-icons/ri";
+import { isBookLocked } from "@/lib/locked";
 
 export default function BookPage() {
   const { id } = useParams<{ id: string }>();
@@ -56,7 +57,7 @@ export default function BookPage() {
     }
   }
 
-  const isPremiumLocked = book?.subscriptionRequired && !user.isSubscribed;
+  const isPremiumLocked = isBookLocked(book, user);
 
   if (loading) {
     return (
