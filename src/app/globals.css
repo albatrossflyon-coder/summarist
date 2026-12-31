@@ -667,7 +667,7 @@ button.nav__list {
   .player__wrapper,
   .choose-plan__wrapper,
   .search__wrapper,
-  .library__wrapper {
+  .library__wrapper { min-width: 0; flex: 1;
     margin-left: 0;
     padding: 24px 16px 80px;
   }
@@ -838,6 +838,7 @@ button.nav__list {
 }
 
 .for-you__wrapper {
+  min-width: 0;
   margin-left: 220px;
   flex: 1;
   padding: 40px;
@@ -1085,6 +1086,8 @@ button.nav__list {
 
 /* BOOK DETAIL PAGE */
 .book-detail__wrapper {
+  min-width: 0;
+  flex: 1;
   margin-left: 220px;
   padding: 40px;
   max-width: 1070px;
@@ -1263,6 +1266,8 @@ button.nav__list {
 
 /* SETTINGS PAGE */
 .settings__wrapper {
+  min-width: 0;
+  flex: 1;
   margin-left: 220px;
   padding: 40px;
   max-width: 600px;
@@ -1309,6 +1314,7 @@ button.nav__list {
 
 /* PLAYER PAGE */
 .player__wrapper {
+  min-width: 0;
   margin-left: 220px;
   flex: 1;
   padding: 40px;
@@ -1479,6 +1485,7 @@ button.nav__list {
 
 /* CHOOSE PLAN PAGE */
 .choose-plan__wrapper {
+  min-width: 0;
   margin-left: 220px;
   flex: 1;
   padding: 40px;
@@ -1633,6 +1640,7 @@ button.nav__list {
 
 /* SEARCH PAGE */
 .search__wrapper {
+  min-width: 0;
   margin-left: 220px;
   flex: 1;
   padding: 40px;
@@ -1732,6 +1740,7 @@ button.nav__list {
 
 /* LIBRARY PAGE */
 .library__wrapper {
+  min-width: 0;
   margin-left: 220px;
   flex: 1;
   padding: 40px;
